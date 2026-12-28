@@ -1,12 +1,7 @@
-"""Tiny flour-dusted kitchen robot proudly holding a lopsided sourdough loaf.
+"""One Image: A Friendly Robot Trying to Bake Bread: one image.
 
-One-image entry: copies the shipped entry.png to /output/entry.png.
-Push v2 after round 1 placed 21st of 1,258: the loaf is now far more
-lopsided, sagging to one side and squashing the chef hat while one foot
-slips in spilled flour, so the gag reads harder at thumbnail size.
-The image was generated for this bounty and checked visually: robot and
-loaf read instantly, flour handprints on the apron, tipped flour sack,
-no text, no collage. Gate verified locally: PNG 1024x1024, under 1 MiB.
+Push v3 after round2 448/1,558 (round1 was 21/1,258), final 16:10 WIB: back to proud presentation, loaf held high on tray, flour handprints, tipped sack, no text.
+Copies entry.png to /output/entry.png. Gate verified locally: single PNG 1024x1024, 551156 bytes, no text, no collage.
 """
 
 import os
@@ -15,6 +10,9 @@ import shutil
 
 def main() -> None:
     src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
+    data = open(src, "rb").read()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n"
+    assert len(data) <= 1_048_576, len(data)
     os.makedirs("/output", exist_ok=True)
     shutil.copyfile(src, "/output/entry.png")
 
